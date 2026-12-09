@@ -1,0 +1,8 @@
+[
+  {"ip_address": "198.51.100.23", "port": 443, "status": "online", "hostname": null, "as_number": 64500,
+   "as_name": "DOC-AS", "country": "ZZ", "first_seen": "2026-12-03 18:00:00", "last_online": "2026-12-06",
+   "malware": "Cobalt Strike"},
+  {"ip_address": "192.0.2.77", "port": 8080, "status": "online", "hostname": null, "as_number": 64501,
+   "as_name": "DOC-AS", "country": "ZZ", "first_seen": "2026-12-06 07:00:00", "last_online": "2026-12-06",
+   "malware": "Emotet"}
+]

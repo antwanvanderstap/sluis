@@ -1,0 +1,5 @@
+hostname,ip,owner,criticality
+fs01,10.0.10.5,Office file server,high
+fw01,10.0.0.1,Edge firewall,high
+acct-laptop-03,10.0.20.13,Accounting,medium
+reception-pc,10.0.20.40,Front desk,low

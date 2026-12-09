@@ -1,0 +1,25 @@
+{
+  "2000001": [
+    {"ioc_value": "198.51.100.23:443", "ioc_type": "ip:port", "threat_type": "botnet_cc",
+     "malware_printable": "Cobalt Strike", "first_seen_utc": "2026-12-04 09:00:00",
+     "tags": "CobaltStrike,c2", "reference": "https://threatfox.abuse.ch/ioc/2000001/"}
+  ],
+  "2000002": [
+    {"ioc_value": "c2-relay.example.net", "ioc_type": "domain", "threat_type": "botnet_cc",
+     "malware_printable": "QakBot", "first_seen_utc": "2026-12-05 14:00:00",
+     "tags": "qakbot", "reference": ""}
+  ],
+  "2000003": [
+    {"ioc_value": "203.0.113.45", "ioc_type": "ip", "threat_type": "payload_delivery",
+     "malware_printable": "Mozi", "first_seen_utc": "2026-12-02 09:00:00", "tags": null, "reference": ""}
+  ],
+  "2000004": [
+    {"ioc_value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "ioc_type": "sha256_hash",
+     "threat_type": "payload", "malware_printable": "Remcos", "first_seen_utc": "2026-12-01 10:20:00",
+     "tags": "rat", "reference": ""}
+  ],
+  "2000005": [
+    {"ioc_value": "10.20.30.40", "ioc_type": "ip", "threat_type": "botnet_cc",
+     "malware_printable": "Mislabelled internal", "first_seen_utc": "2026-12-05 00:00:00", "tags": "", "reference": ""}
+  ]
+}

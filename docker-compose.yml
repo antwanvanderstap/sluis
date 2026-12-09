@@ -1,0 +1,13 @@
+services:
+  sluis:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"   # localhost only; put a reverse proxy in front to expose it
+    environment:
+      SLUIS_MODE: ${SLUIS_MODE:-demo}          # demo | live
+      SLUIS_DRY_RUN: ${SLUIS_DRY_RUN:-true}    # practice mode until you trust your playbooks
+      SLUIS_API_TOKEN: ${SLUIS_API_TOKEN:-}
+      ABUSECH_AUTH_KEY: ${ABUSECH_AUTH_KEY:-}
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped

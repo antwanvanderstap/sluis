@@ -1,0 +1,28 @@
+id: edr_outbound_c2
+name: Endpoint connected to a known command-and-control server
+description: >
+  A laptop or server talked to infrastructure that feeds attribute to malware.
+  Block the destination at the firewall (with approval) and open a ticket.
+trigger:
+  source: edr
+  rule: outbound_connection
+steps:
+  - id: intel
+    action: lookup_indicator
+    with:
+      value: "${alert.dst_ip}"
+
+  - id: block
+    action: block_indicator
+    when: {path: steps.intel.known_bad, truthy: true}
+    approval: required
+    explain: Block ${alert.dst_ip} for the whole network.
+    with:
+      value: "${alert.dst_ip}"
+
+  - id: ticket
+    action: create_ticket
+    when: {path: steps.intel.known_bad, truthy: true}
+    with:
+      title: "${alert.hostname} contacted known C2 ${alert.dst_ip}"
+      body: "${steps.intel.summary}. Check the machine for malware and isolate it if needed."

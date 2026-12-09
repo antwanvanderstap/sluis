@@ -1,0 +1,41 @@
+id: known_bad_signin
+name: Sign-in from a known-bad IP address
+description: >
+  Someone signed in from an IP that threat feeds list as malicious. Check the IP,
+  and if intel is confident, ask a person before logging the user out everywhere.
+trigger:
+  source: identity
+  rule: signin_from_flagged_ip
+steps:
+  - id: intel
+    action: lookup_indicator
+    with:
+      value: "${alert.src_ip}"
+
+  - id: tell_it
+    action: notify
+    with:
+      channel: it-alerts
+      message: "Sign-in by ${alert.user} from ${alert.src_ip}: ${steps.intel.summary}"
+
+  - id: revoke
+    action: revoke_sessions
+    when: {path: steps.intel.confidence, gte: 60}
+    approval: required
+    explain: Log ${alert.user} out of every device and app. They will need to sign in again.
+    with:
+      user: "${alert.user}"
+
+  - id: block
+    action: block_indicator
+    when: {path: steps.intel.confidence, gte: 60}
+    approval: required
+    explain: Add the IP to the firewall blocklist.
+    with:
+      value: "${alert.src_ip}"
+
+  - id: ticket
+    action: create_ticket
+    with:
+      title: "Suspicious sign-in: ${alert.user}"
+      body: "Intel: ${steps.intel.summary}"

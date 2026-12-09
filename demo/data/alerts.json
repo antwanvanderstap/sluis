@@ -1,0 +1,8 @@
+[
+  {"source": "identity", "rule": "signin_from_flagged_ip", "user": "pat@example.com",
+   "src_ip": "198.51.100.23", "app": "Microsoft 365", "time": "2026-12-06T07:12:00Z"},
+  {"source": "edr", "rule": "outbound_connection", "hostname": "acct-laptop-03",
+   "dst_ip": "198.51.100.23", "dst_port": 443, "process": "rundll32.exe", "time": "2026-12-06T07:15:00Z"},
+  {"source": "edr", "rule": "outbound_connection", "hostname": "reception-pc",
+   "dst_ip": "203.0.113.200", "dst_port": 443, "process": "chrome.exe", "time": "2026-12-06T08:00:00Z"}
+]

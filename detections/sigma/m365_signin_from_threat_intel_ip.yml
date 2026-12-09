@@ -1,0 +1,27 @@
+title: Microsoft 365 Sign-in From IP Listed In Threat Intel
+id: 0f4c6a8e-1d1b-4c55-9a3e-6a1d2b7e9c01
+status: experimental
+description: >
+  Successful Entra ID / Microsoft 365 sign-in from an IP address that Sluis has
+  scored as malicious (confidence 60+). The ip list is filled from the Sluis EDL
+  at deploy time; the placeholders below are RFC 5737 documentation addresses.
+references:
+  - https://github.com/antwanvanderstap/sluis
+author: Antwan van der Stap
+date: 2026-12-08
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    ResultType: 0
+    IPAddress:
+      - '198.51.100.23'
+      - '192.0.2.77'
+  condition: selection
+falsepositives:
+  - Shared or recycled cloud/VPN egress IPs that were briefly abused
+level: high

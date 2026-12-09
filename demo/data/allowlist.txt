@@ -1,0 +1,4 @@
+# Values Sluis must never block, whatever a feed says.
+# Exact values, domains (subdomains included) or CIDR ranges.
+example.com            # our own domain in the demo
+192.0.2.0/28           # demo office public range
